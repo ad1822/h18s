@@ -3,6 +3,10 @@
 # files deleted or overwritten locally are moved to $ARCHIVE_DEST/<YYYY-MM-DD>/<same path>, kept $ARCHIVE_KEEP_DAYS days
 set -u
 
+# Live apps (homelab/config) write sqlite WAL/SHM files and logs during the run; rclone then reports
+# "corrupted on transfer" / "source file is being updated". Those files are transient or regenerable, so
+# they are excluded below (the main .db files are still backed up).
+
 # rclone rewrites the config when it refreshes the gdrive token; the secret mount is read-only
 cp /secret/rclone.conf /tmp/rclone.conf
 
@@ -24,6 +28,15 @@ while read -r path; do
     --exclude ".git/**" \
     --exclude "node_modules/**" \
     --exclude ".cache/**" \
+    --exclude "*.db-wal" \
+    --exclude "*.db-shm" \
+    --exclude "*.sqlite3-wal" \
+    --exclude "*.sqlite3-shm" \
+    --exclude "*.log" \
+    --exclude "log/**" \
+    --exclude "logs/**" \
+    --exclude "logs.db" \
+    --exclude "prowlarr.debug.txt" \
     --stats-one-line \
     --stats 1m \
     || failed="$failed $path"
