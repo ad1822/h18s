@@ -1,0 +1,17 @@
+labels:
+  tier: user-facing
+  type: media
+image:
+  name: jellyfin/jellyfin
+  tag: latest
+  imagePullPolicy: IfNotPresent
+service:
+  port:
+    name: http
+    containerport: 8096
+volumes:
+  config: "/home/ad/homelab/config/jellyfin"
+  media: "/home/ad/homelab/data/media"
+volumemounts:
+  config: /config
+  media: /media

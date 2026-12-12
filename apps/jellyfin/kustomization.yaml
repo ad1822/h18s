@@ -50,7 +50,7 @@ patches:
             containers:
               - name: app
                 volumeMounts:
-                  - name: media # only the finished media, read by the library scanner
+                  - name: media 
                     mountPath: /media
             volumes:
               - name: config # matched by name, not position
