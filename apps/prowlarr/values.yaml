@@ -12,7 +12,5 @@ service:
     containerport: 9696
 volumes:
   config: "/home/ad/homelab/config/prowlarr"
-  data: "/home/ad/homelab/data"
 volumemounts:
   config: /config
-  data: /data
