@@ -8,5 +8,5 @@ service:
     containerport: 5055
 volumes:
   config: "/home/ad/homelab/config/seerr"
-volumeMounts:
+volumemounts:
   config: /app/config
