@@ -47,9 +47,9 @@ spec:
         - name: {{ (index .Values.volumes 0).name  }}
           hostPath:
             path: "{{ (index .Values.volumes 0).value  }}/{{ .Release.Name }}"
-          type: Directory
+            type: Directory
         - name: {{ (index .Values.volumes 1).name  }}
           hostPath:
             path: {{ (index .Values.volumes 1).value  }}
-          type: Directory
+            type: Directory
 ---
