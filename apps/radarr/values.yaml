@@ -1,0 +1,12 @@
+image:
+  name: lscr.io/linuxserver/radarr
+  tag: latest
+  imagePullPolicy: IfNotPresent
+env:
+  puid: 1000
+  pgid: 1000
+  timezone: Asia/Kolkata
+service:
+  port:
+    name: http
+    containerport: 7878

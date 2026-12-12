@@ -1,0 +1,20 @@
+namespace: default
+labels:
+  type: media
+image:
+  tag: latest
+  imagePullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  protocol: TCP
+volumes:
+  - name: config
+    value: "/home/ad/homelab/config"
+  - name: data
+    value: "/home/ad/homelab/data"
+volumemounts:
+  - name: config
+    value: /config
+  - name: data
+    value: /data
+

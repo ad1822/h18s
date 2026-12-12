@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Release.Name }}
+    type: {{ .Values.labels.type }}
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }} # Match pod's lable which is same as this
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: app
+      labels:
+        app: {{ .Release.Name }} #pod's lable -- Radarr
+    spec:
+      restartPolicy: Always
+      containers:
+        - name: app
+          image: "{{ .Values.image.name }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          env:
+            - name: PUID
+              value: {{ .Values.env.puid | quote }}
+            - name: PGID
+              value: {{ .Values.env.pgid | quote }}
+            - name: TZ
+              value: {{ .Values.env.timezone }}
+          ports:
+            - containerPort: {{ .Values.service.port.containerport }}
+              name: {{ .Values.service.port.name }}
+          volumeMounts:
+            - name:  {{ (index .Values.volumemounts 0).name  }}
+              mountPath: {{ (index .Values.volumemounts 0).value  }}
+            - name:  {{ (index .Values.volumemounts 1).name  }}
+              mountPath: {{ (index .Values.volumemounts 1).value  }}
+      volumes:
+        - name: {{ (index .Values.volumes 0).name  }}
+          hostPath:
+            path: "{{ (index .Values.volumes 0).value  }}/{{ .Release.Name }}"
+            type: Directory
+        - name: {{ (index .Values.volumes 1).name  }}
+          hostPath:
+            path: {{ (index .Values.volumes 1).value  }}
+            type: Directory
+---

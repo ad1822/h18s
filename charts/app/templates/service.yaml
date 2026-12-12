@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Release.Name }}
+    type: {{ .Values.labels.type }}
+spec:
+  selector:
+    app: {{ .Release.Name }}
+  type:  {{ .Values.service.type }}
+  ports:
+  - name: {{ .Values.service.port.name }}
+    protocol:  {{ .Values.service.protocol }}
+    port: {{ .Values.service.port.containerport }}
+    targetPort:  {{ .Values.service.port.name }}
+---
+
