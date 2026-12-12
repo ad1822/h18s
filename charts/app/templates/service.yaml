@@ -1,15 +1,19 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "app.fullname" . }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Values.namespace }}
   labels:
-    {{- include "app.labels" . | nindent 4 }}
+    app: {{ .Release.Name }}
+    type: {{ .Values.labels.type }}
 spec:
-  type: {{ .Values.service.type }}
-  ports:
-    - port: {{ .Values.service.port }}
-      targetPort: http
-      protocol: TCP
-      name: http
   selector:
-    {{- include "app.selectorLabels" . | nindent 4 }}
+    app: {{ .Release.Name }}
+  type:  {{ .Values.service.type }}
+  ports:
+  - name: {{ .Values.service.port.name }}
+    protocol:  {{ .Values.service.protocol }}
+    port: {{ .Values.service.port.containerport }}
+    targetPort:  {{ .Values.service.port.name }}
+---
+
