@@ -10,7 +10,11 @@ spec:
   source:
     repoURL: https://github.com/ad1822/h18s.git
     targetRevision: dev # git branch to watch
-    path: apps/sonarr # folder with your kustomization.yaml
+    path: charts/app
+    helm:
+      releaseName: sonarr
+      valueFiles:
+        - ../../apps/sonarr/values.yaml
   destination:
     server: https://kubernetes.default.svc # this cluster
     namespace: default # where radarr's Deployment/Service/Ingress go
