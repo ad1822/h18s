@@ -1,12 +1,18 @@
 image:
-  name: lscr.io/linuxserver/radarr
+  name: lscr.io/linuxserver/radarr:latest
   tag: latest
   imagePullPolicy: IfNotPresent
 env:
-  puid: 1000
-  pgid: 1000
-  timezone: Asia/Kolkata
+  PUID: 1000
+  PGID: 1000
+  TZ: Asia/Kolkata
 service:
   port:
     name: http
     containerport: 7878
+volumes:
+  config: "/home/ad/homelab/config/radarr"
+  data: "/home/ad/homelab/data"
+volumemounts:
+  config: /config
+  data: /data

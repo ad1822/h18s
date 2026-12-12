@@ -3,10 +3,16 @@ image:
   tag: latest
   imagePullPolicy: IfNotPresent
 env:
-  puid: 1000
-  pgid: 1000
-  timezone: Asia/Kolkata
+  PUID: 1000
+  PGID: 1000
+  TZ: Asia/Kolkata
 service:
   port:
     name: http
     containerport: 6767
+volumes:
+  config: "/home/ad/homelab/config/bazarr"
+  data: "/home/ad/homelab/data"
+volumemounts:
+  config: /config
+  data: /data

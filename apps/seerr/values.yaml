@@ -1,0 +1,12 @@
+image:
+  name: ghcr.io/seerr-team/seerr
+  tag: latest
+  imagePullPolicy: IfNotPresent
+service:
+  port:
+    name: http
+    containerport: 5055
+volumes:
+  config: "/home/ad/homelab/config/seerr"
+volumeMounts:
+  config: /app/config

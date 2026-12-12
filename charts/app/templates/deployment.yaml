@@ -10,7 +10,7 @@ spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: {{ .Release.Name }} # Match pod's lable which is same as this
+      app: {{ .Release.Name }}
   strategy:
     rollingUpdate:
       maxSurge: 25%
@@ -21,7 +21,7 @@ spec:
       annotations:
         kubectl.kubernetes.io/default-container: app
       labels:
-        app: {{ .Release.Name }} #pod's lable -- Radarr
+        app: {{ .Release.Name }}
     spec:
       restartPolicy: Always
       containers:
@@ -29,27 +29,23 @@ spec:
           image: "{{ .Values.image.name }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.imagePullPolicy }}
           env:
-            - name: PUID
-              value: {{ .Values.env.puid | quote }}
-            - name: PGID
-              value: {{ .Values.env.pgid | quote }}
-            - name: TZ
-              value: {{ .Values.env.timezone }}
+            {{- range $name, $value :=  .Values.env }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end}}
           ports:
             - containerPort: {{ .Values.service.port.containerport }}
               name: {{ .Values.service.port.name }}
           volumeMounts:
-            - name:  {{ (index .Values.volumemounts 0).name  }}
-              mountPath: {{ (index .Values.volumemounts 0).value  }}
-            - name:  {{ (index .Values.volumemounts 1).name  }}
-              mountPath: {{ (index .Values.volumemounts 1).value  }}
+            {{- range $name, $value :=  .Values.volumemounts }}
+            - name: {{ $name }}
+              mountPath: {{ $value  }}
+            {{- end}}
       volumes:
-        - name: {{ (index .Values.volumes 0).name  }}
-          hostPath:
-            path: "{{ (index .Values.volumes 0).value  }}/{{ .Release.Name }}"
-            type: Directory
-        - name: {{ (index .Values.volumes 1).name  }}
-          hostPath:
-            path: {{ (index .Values.volumes 1).value  }}
-            type: Directory
+            {{- range $name, $value :=  .Values.volumes }}
+            - name: {{ $name }}
+              hostPath:
+                path:  {{ $value  }}
+                type: Directory
+            {{- end}}
 ---
