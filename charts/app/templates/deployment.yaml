@@ -14,11 +14,16 @@ spec:
   selector:
     matchLabels:
       app: {{ .Release.Name }}
+  {{- if .Values.strategy }}
+  strategy:
+    {{- toYaml .Values.strategy | nindent 4 }}
+  {{- else }}
   strategy:
     rollingUpdate:
       maxSurge: 25%
       maxUnavailable: 25%
     type: RollingUpdate
+  {{- end }}
   template:
     metadata:
       annotations:
@@ -26,6 +31,12 @@ spec:
       labels:
         app: {{ .Release.Name }}
     spec:
+      {{- if .Values.hostNetwork }}
+      hostNetwork : {{ .Values.hostNetwork }}
+      {{- end}}
+      {{- if .Values.dnsPolicy}}
+      dnsPolicy : {{ .Values.dnsPolicy }}
+      {{- end}}
       {{- if .Values.rbac.enabled }}
       serviceAccountName: {{.Values.rbac.name }}-sa
       {{- end}}

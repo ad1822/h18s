@@ -1,0 +1,43 @@
+labels:
+  type: backup
+strategy:
+  type: Recreate
+hostNetwork: true
+dnsPolicy: ClusterFirstWithHostNet
+image:
+  name: syncthing/syncthing
+env:
+  PUID: 1000
+  PGID: 1001
+  HOME: /home/ad
+service:
+  port:
+    name: http
+    containerPort: 8384
+    targetPort: http
+  extraPorts:
+    sync-tcp:
+      port: 22000
+    sync-quic:
+      port: 22000
+      protocol: UDP
+    discovery:
+      port: 21027
+      protocol: UDP
+volumeMounts:
+  config: "/var/syncthing/config"
+  music: "/home/ad/Music"
+  zettelkasten: "/home/ad/Zettelkasten"
+  dump: "/home/ad/dump"
+  kubernetes: "/home/ad/work/side/kubernetes"
+  pass: "/home/ad/work/side/pass"
+volumes:
+  config: "/home/ad/.local/state/syncthing"
+  music: "/home/ad/Music"
+  zettelkasten: "/home/ad/Zettelkasten"
+  dump: "/home/ad/dump"
+  kubernetes: "/home/ad/work/side/kubernetes"
+  pass: "/home/ad/work/side/pass"
+
+
+
