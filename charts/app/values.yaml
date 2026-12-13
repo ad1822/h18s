@@ -7,4 +7,5 @@ image:
 service:
   type: ClusterIP
   protocol: TCP
-
+rbac:
+  enabled: false

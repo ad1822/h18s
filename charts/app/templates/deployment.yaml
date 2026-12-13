@@ -8,6 +8,9 @@ metadata:
     type: {{ .Values.labels.type }}
 spec:
   revisionHistoryLimit: 1
+  {{- if .Values.replicas }}
+  replicas: {{.Values.replicas }}
+  {{- end}}
   selector:
     matchLabels:
       app: {{ .Release.Name }}
@@ -23,6 +26,9 @@ spec:
       labels:
         app: {{ .Release.Name }}
     spec:
+      {{- if .Values.rbac.enabled }}
+      serviceAccountName: {{.Values.rbac.name }}-sa
+      {{- end}}
       restartPolicy: Always
       containers:
         - name: app

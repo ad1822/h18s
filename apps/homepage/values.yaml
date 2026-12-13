@@ -1,0 +1,36 @@
+replicas: 1
+image:
+  name: ghcr.io/gethomepage/homepage:latest
+  tag: latest
+  imagePullPolicy: IfNotPresent
+env:
+  HOMEPAGE_ALLOWED_HOSTS: h18s,h18s.lab,homepage.h18s.lab,homepage.default.svc.cluster.local:3000
+service:
+  port:
+    name: http
+    containerPort: 3000
+volumes:
+  config: "/home/ad/homelab/config/homepage"
+  data: "/home/ad/Pictures/Wallpaper"
+volumeMounts:
+  config: /app/config
+  data: /app/public/images
+rbac:
+  enabled: true
+  name: homepage
+  rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "pods", "nodes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list"]
+  - apiGroups: ["traefik.io"]
+    resources: ["ingressroutes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+extraIngress:
+  - h18s
+  - h18s.lab

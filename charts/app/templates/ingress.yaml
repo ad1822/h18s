@@ -7,7 +7,7 @@ metadata:
     argocd.argoproj.io/sync-options: ServerSideApply=true
   labels:
     app: {{ .Release.Name }}
-    type: media
+    type: {{ .Values.labels.type }}
 spec:
   rules:
   - host: "{{ .Release.Name }}.h18s.lab"
@@ -20,4 +20,16 @@ spec:
             name: {{ .Release.Name }}
             port:
               name: "{{ .Values.service.port.name }}"
+  {{-  range .Values.extraIngress }}
+  - host: {{ . | quote }}
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: {{ $.Release.Name }}
+            port:
+              name: {{ $.Values.service.port.name | quote }}
+  {{- end }}
 ---
