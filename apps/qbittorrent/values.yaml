@@ -11,16 +11,14 @@ env:
 service:
   port:
     name: http
-    containerPort: 7878
+    containerPort: 8080
   extraPorts:
-    bt-udp: {
-      port: 6881,
+    bt-udp: 
+      port: 6881
       protocol: UDP
-    }
-    bt-tcp: {
-      port: 6881,
+    bt-tcp: 
+      port: 6881
       protocol: TCP
-    }
 volumes:
   config: "/home/ad/homelab/config/qbittorrent"
   data: "/home/ad/homelab/data"

@@ -39,6 +39,7 @@ spec:
             {{- range $name,$p := .Values.service.extraPorts }}
             - name: {{ $name }}
               containerPort: {{ $p.port }}
+              protocol: {{ $p.protocol |  default "TCP" }}
             {{- end}}
           volumeMounts:
             {{- range $name, $value :=  .Values.volumeMounts }}
