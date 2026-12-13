@@ -1,5 +1,5 @@
 image:
-  name: lscr.io/linuxserver/radarr:latest
+  name: lscr.io/linuxserver/radarr
   tag: latest
   imagePullPolicy: IfNotPresent
 env:
