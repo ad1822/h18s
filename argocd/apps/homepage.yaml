@@ -10,7 +10,11 @@ spec:
   source:
     repoURL: https://github.com/ad1822/h18s.git
     targetRevision: dev
-    path: apps/homepage
+    path: charts/app
+    helm:
+      releaseName: homepage
+      valueFiles:
+        - ../../apps/homepage/values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: default
