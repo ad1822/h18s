@@ -9,10 +9,10 @@ env:
 service:
   port:
     name: http
-    containerport: 7878
+    containerPort: 7878
 volumes:
   config: "/home/ad/homelab/config/radarr"
   data: "/home/ad/homelab/data"
-volumemounts:
+volumeMounts:
   config: /config
   data: /data

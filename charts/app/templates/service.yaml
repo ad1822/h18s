@@ -13,7 +13,13 @@ spec:
   ports:
   - name: {{ .Values.service.port.name }}
     protocol:  {{ .Values.service.protocol }}
-    port: {{ .Values.service.port.containerport }}
+    port: {{ .Values.service.port.containerPort }}
     targetPort:  {{ .Values.service.port.name }}
+  {{- range $name,$p := .Values.service.extraPorts }}
+  - name: {{ $name }}
+    port: {{ $p.port }}
+    protocol: {{ $p.protocol | default "TCP" }}
+    targetPort: {{ $name }}
+  {{- end}}
 ---
 

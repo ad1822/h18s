@@ -5,8 +5,8 @@ image:
 service:
   port:
     name: http
-    containerport: 5055
+    containerPort: 5055
 volumes:
   config: "/home/ad/homelab/config/seerr"
-volumemounts:
+volumeMounts:
   config: /app/config

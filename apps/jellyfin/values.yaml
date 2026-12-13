@@ -8,10 +8,10 @@ image:
 service:
   port:
     name: http
-    containerport: 8096
+    containerPort: 8096
 volumes:
   config: "/home/ad/homelab/config/jellyfin"
   media: "/home/ad/homelab/data/media"
-volumemounts:
+volumeMounts:
   config: /config
   media: /media

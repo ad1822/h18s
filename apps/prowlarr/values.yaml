@@ -9,8 +9,8 @@ env:
 service:
   port:
     name: http
-    containerport: 9696
+    containerPort: 9696
 volumes:
   config: "/home/ad/homelab/config/prowlarr"
-volumemounts:
+volumeMounts:
   config: /config

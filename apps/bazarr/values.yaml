@@ -9,10 +9,10 @@ env:
 service:
   port:
     name: http
-    containerport: 6767
+    containerPort: 6767
 volumes:
   config: "/home/ad/homelab/config/bazarr"
   data: "/home/ad/homelab/data"
-volumemounts:
+volumeMounts:
   config: /config
   data: /data

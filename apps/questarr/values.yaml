@@ -5,8 +5,8 @@ image:
 service:
   port:
     name: http
-    containerport: 5000
+    containerPort: 5000
 volumes:
   config: "/home/ad/homelab/config/questarr"
-volumemounts:
+volumeMounts:
   config: /app/data

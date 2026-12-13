@@ -34,10 +34,14 @@ spec:
               value: {{ $value | quote }}
             {{- end}}
           ports:
-            - containerPort: {{ .Values.service.port.containerport }}
-              name: {{ .Values.service.port.name }}
+            - name: {{ .Values.service.port.name }}
+              containerPort: {{ .Values.service.port.containerPort }}
+            {{- range $name,$p := .Values.service.extraPorts }}
+            - name: {{ $name }}
+              containerPort: {{ $p.port }}
+            {{- end}}
           volumeMounts:
-            {{- range $name, $value :=  .Values.volumemounts }}
+            {{- range $name, $value :=  .Values.volumeMounts }}
             - name: {{ $name }}
               mountPath: {{ $value  }}
             {{- end}}

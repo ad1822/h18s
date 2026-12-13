@@ -9,10 +9,10 @@ env:
 service:
   port:
     name: http
-    containerport: 8989
+    containerPort: 8989
 volumes:
   config: "/home/ad/homelab/config/sonarr"
   data: "/home/ad/homelab/data"
-volumemounts:
+volumeMounts:
   config: /config
   data: /data
