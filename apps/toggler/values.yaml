@@ -1,0 +1,90 @@
+replicas: 1
+rbac:
+  enabled: true
+  name: toggler
+  roles:
+    - namespace: default
+      rules:
+        - apiGroups: ["apps"]
+          resources: ["deployments"]
+          resourceNames:
+            [
+              "jellyfin",
+              "prowlarr",
+              "flaresolverr",
+              "qbittorrent",
+              "radarr",
+              "seerr",
+              "sonarr",
+              "syncthing",
+              "bazarr",
+              "questarr",
+            ]
+          verbs: ["get"]
+        - apiGroups: ["apps"]
+          resources: ["deployments/scale"]
+          resourceNames:
+            [
+              "jellyfin",
+              "prowlarr",
+              "flaresolverr",
+              "qbittorrent",
+              "radarr",
+              "seerr",
+              "sonarr",
+              "syncthing",
+              "bazarr",
+              "questarr",
+            ]
+          verbs: ["patch"]
+        # run these CronJobs on demand (keep in sync with JOBS); creating a Job can't be
+        # limited by name, so the code only ever creates Jobs from the allowlisted CronJobs
+        - apiGroups: ["batch"]
+          resources: ["cronjobs"]
+          resourceNames: ["homepage-bg", "backup", "ec2-start", "ec2-stop", "laptop-poweroff"]
+          verbs: ["get"]
+        - apiGroups: ["batch"]
+          resources: ["jobs"]
+          verbs: ["create", "list"]
+    - namespace: kube-system
+      rules:
+        - apiGroups: ["apps"]
+          resources: ["deployments"]
+          resourceNames: ["sealed-secrets-controller"]
+          verbs: ["get"]
+        - apiGroups: ["apps"]
+          resources: ["deployments/scale"]
+          resourceNames: ["sealed-secrets-controller"]
+          verbs: ["patch"]
+image:
+  name: ayushdumasia/h18s-toggler
+  tag: 0.4.0
+env:
+  APPS: jellyfin,seerr,syncthing,qbittorrent,radarr,sonarr,prowlarr,flaresolverr,bazarr,questarr,kube-system/sealed-secrets-controller
+  JOBS: homepage-bg,backup,ec2-start,ec2-stop,laptop-poweroff
+  NAMESPACE: default
+service:
+  port:
+    name: http
+    containerPort: 8080
+securityContext:
+  runAsNonRoot: true
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: 
+      - ALL
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+resources:
+  requests:
+    cpu: 5m
+    memory: 16Mi
+  limits:
+    memory: 64Mi

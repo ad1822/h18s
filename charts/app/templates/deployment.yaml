@@ -39,7 +39,7 @@ spec:
       {{- end}}
       {{- if .Values.rbac.enabled }}
       serviceAccountName: {{.Values.rbac.name }}-sa
-      {{- end}}
+      {{- end }}
       restartPolicy: Always
       containers:
         - name: app
@@ -58,11 +58,30 @@ spec:
               containerPort: {{ $p.port }}
               protocol: {{ $p.protocol |  default "TCP" }}
             {{- end}}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if .Values.volumeMounts }}
           volumeMounts:
             {{- range $name, $value :=  .Values.volumeMounts }}
             - name: {{ $name }}
               mountPath: {{ $value  }}
             {{- end}}
+          {{- end}}
+          {{- if .Values.securityContext }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          {{- end}}
+      {{- if .Values.volumes }}
       volumes:
             {{- range $name, $value :=  .Values.volumes }}
             - name: {{ $name }}
@@ -70,4 +89,5 @@ spec:
                 path:  {{ $value  }}
                 type: Directory
             {{- end}}
+      {{- end}}
 ---

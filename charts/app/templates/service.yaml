@@ -12,9 +12,9 @@ spec:
   type:  {{ .Values.service.type }}
   ports:
   - name: {{ .Values.service.port.name }}
-    protocol:  {{ .Values.service.protocol }}
+    protocol: {{ .Values.service.protocol }}
     port: {{ .Values.service.port.containerPort }}
-    targetPort:  {{ .Values.service.port.name }}
+    targetPort: {{ .Values.service.port.name }}
   {{- range $name,$p := .Values.service.extraPorts }}
   - name: {{ $name }}
     port: {{ $p.port }}

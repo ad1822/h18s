@@ -18,19 +18,20 @@ volumeMounts:
 rbac:
   enabled: true
   name: homepage
-  rules:
-  - apiGroups: [""]
-    resources: ["namespaces", "pods", "nodes"]
-    verbs: ["get", "list"]
-  - apiGroups: ["networking.k8s.io"]
-    resources: ["ingresses"]
-    verbs: ["get", "list"]
-  - apiGroups: ["traefik.io"]
-    resources: ["ingressroutes"]
-    verbs: ["get", "list"]
-  - apiGroups: ["metrics.k8s.io"]
-    resources: ["nodes", "pods"]
-    verbs: ["get", "list"]
+  roles:
+    - rules:
+      - apiGroups: [""]
+        resources: ["namespaces", "pods", "nodes"]
+        verbs: ["get", "list"]
+      - apiGroups: ["networking.k8s.io"]
+        resources: ["ingresses"]
+        verbs: ["get", "list"]
+      - apiGroups: ["traefik.io"]
+        resources: ["ingressroutes"]
+        verbs: ["get", "list"]
+      - apiGroups: ["metrics.k8s.io"]
+        resources: ["nodes", "pods"]
+        verbs: ["get", "list"]
 extraIngress:
   - h18s
   - h18s.lab

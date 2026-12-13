@@ -1,0 +1,37 @@
+{{- if .Values.rbac.enabled }}
+{{- range .Values.rbac.roles }}
+{{- $ns := .namespace | default "" }}
+{{- $roleKind := ternary "Role" "ClusterRole" (ne $ns "") }}
+{{- $bindKind := ternary "RoleBinding" "ClusterRoleBinding" (ne $ns "") }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $roleKind }}
+metadata:
+  name: {{ $.Release.Name }}-role
+  {{- if $ns }}
+  namespace: {{ $ns }}
+  {{- end }}
+  labels:
+    app: {{ $.Release.Name }}
+rules:
+  {{- toYaml .rules | nindent 2 }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $bindKind }}
+metadata:
+  name: {{ $.Release.Name }}
+  {{- if $ns }}
+  namespace: {{ $ns }}
+  {{- end }}
+  labels:
+    app: {{ $.Release.Name }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: {{ $roleKind }}
+  name: {{ $.Release.Name }}-role
+subjects:
+  - kind: ServiceAccount
+    name: {{ $.Release.Name }}-sa
+    namespace: {{ $.Values.namespace }}
+{{- end }}
+{{- end }}
