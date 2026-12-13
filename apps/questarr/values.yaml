@@ -1,0 +1,12 @@
+image:
+  name: ghcr.io/doezer/questarr
+  tag: latest
+  imagePullPolicy: IfNotPresent
+service:
+  port:
+    name: http
+    containerport: 5000
+volumes:
+  config: "/home/ad/homelab/config/questarr"
+volumemounts:
+  config: /app/data
