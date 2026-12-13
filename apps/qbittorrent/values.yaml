@@ -1,0 +1,29 @@
+image:
+  name: lscr.io/linuxserver/qbittorrent
+  tag: latest
+  imagePullPolicy: IfNotPresent
+env:
+  PUID: 1000
+  PGID: 1000
+  TZ: Asia/Kolkata
+  WEBUI_PORT: 8080
+  UMASK: '002'
+service:
+  port:
+    name: http
+    containerPort: 7878
+  extraPorts:
+    bt-udp: {
+      port: 6881,
+      protocol: UDP
+    }
+    bt-tcp: {
+      port: 6881,
+      protocol: TCP
+    }
+volumes:
+  config: "/home/ad/homelab/config/qbittorrent"
+  data: "/home/ad/homelab/data"
+volumeMounts:
+  config: /config
+  data: /data
