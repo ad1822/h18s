@@ -9,3 +9,5 @@ service:
   protocol: TCP
 rbac:
   enabled: false
+ingress:
+  enabled: true

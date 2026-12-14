@@ -1,0 +1,21 @@
+namespace: default
+ingress:
+  enabled: false
+labels:
+  type: internal
+image:
+  name: ghcr.io/flaresolverr/flaresolverr
+  tag: v3.3.21
+env:
+  TZ: Asia/Kolkata
+  LOG_LEVEL: info
+service:
+  port:
+    name: http
+    containerPort: 8191
+resources:
+  requests:
+    cpu: 10m
+    memory: 128Mi
+  limits:
+    memory: 768Mi # headless Chromium; only runs while toggled on
