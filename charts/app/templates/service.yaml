@@ -4,8 +4,7 @@ metadata:
   name: {{ .Release.Name }}
   namespace: {{ .Values.namespace }}
   labels:
-    app: {{ .Release.Name }}
-    type: {{ .Values.labels.type }}
+    {{- include "app.labels" . | nindent 4 }}
 spec:
   selector:
     app: {{ .Release.Name }}

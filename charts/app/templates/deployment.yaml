@@ -4,8 +4,7 @@ metadata:
   name: {{ .Release.Name }}
   namespace: {{ .Values.namespace }}
   labels:
-    app: {{ .Release.Name }}
-    type: {{ .Values.labels.type }}
+    {{- include "app.labels" . | nindent 4 }}
 spec:
   revisionHistoryLimit: 1
   {{- if .Values.replicas }}
@@ -16,13 +15,12 @@ spec:
       app: {{ .Release.Name }}
   {{- if .Values.strategy }}
   strategy:
-    {{- toYaml .Values.strategy | nindent 4 }}
+    type: {{ .Values.strategy.type }}
   {{- else }}
-  strategy:
+    type: RollingUpdate
     rollingUpdate:
       maxSurge: 25%
       maxUnavailable: 25%
-    type: RollingUpdate
   {{- end }}
   template:
     metadata:

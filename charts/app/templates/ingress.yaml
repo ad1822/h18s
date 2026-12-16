@@ -7,8 +7,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: ServerSideApply=true
   labels:
-    app: {{ .Release.Name }}
-    type: {{ .Values.labels.type }}
+    {{- include "app.labels" . | nindent 4 }}
 spec:
   rules:
   - host: "{{ .Release.Name }}.h18s.lab"
