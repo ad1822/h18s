@@ -9,6 +9,7 @@ metadata:
   labels:
     {{- include "app.labels" . | nindent 4 }}
 spec:
+  ingressClassName: traefik
   rules:
   - host: "{{ .Release.Name }}.h18s.lab"
     http:
@@ -33,4 +34,3 @@ spec:
               name: {{ $.Values.service.port.name | quote }}
   {{- end }}
 {{- end }}
----

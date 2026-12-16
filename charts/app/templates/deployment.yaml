@@ -13,8 +13,8 @@ spec:
   selector:
     matchLabels:
       app: {{ .Release.Name }}
-  {{- if .Values.strategy }}
   strategy:
+  {{- if .Values.strategy }}
     type: {{ .Values.strategy.type }}
   {{- else }}
     type: RollingUpdate
@@ -24,8 +24,7 @@ spec:
   {{- end }}
   template:
     metadata:
-      annotations:
-        kubectl.kubernetes.io/default-container: app
+      {{- include "annotation.default-container" . | nindent 6 }}
       labels:
         app: {{ .Release.Name }}
     spec:
