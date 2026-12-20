@@ -23,6 +23,7 @@ resources:
   - bazarr.yaml
   - wallpaper.yaml
   - questarr.yaml
+  - node-exporter.yaml
   # - feishin.yaml
   # - cert-manager.yaml
   # - prometheus-stack.yaml

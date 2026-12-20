@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: node-exporter
+  namespace: argocd
+spec:
+  source:
+    repoURL: prometheus-community.github.io/helm-charts
+    chart: prometheus-node-exporter
+    helm:
+      releaseName: node-exporter
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
