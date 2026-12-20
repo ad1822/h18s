@@ -12,6 +12,8 @@ service:
 volumes:
   config: "/home/ad/homelab/config/jellyfin"
   media: "/home/ad/homelab/data/media"
+  music: "/home/ad/Music"
 volumeMounts:
   config: /config
   media: /media
+  music: /media/music
