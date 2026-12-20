@@ -8,6 +8,7 @@ spec:
   source:
     repoURL: prometheus-community.github.io/helm-charts
     chart: prometheus-node-exporter
+    targetRevision: latest
     helm:
       releaseName: node-exporter
   destination:
