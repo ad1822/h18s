@@ -4,6 +4,7 @@ metadata:
   name: node-exporter
   namespace: argocd
 spec:
+  project: infra
   source:
     repoURL: prometheus-community.github.io/helm-charts
     chart: prometheus-node-exporter
