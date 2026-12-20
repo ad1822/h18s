@@ -24,6 +24,7 @@ resources:
   - wallpaper.yaml
   - questarr.yaml
   - node-exporter.yaml
+  - prometheus.yaml
   # - feishin.yaml
   # - cert-manager.yaml
   # - prometheus-stack.yaml
