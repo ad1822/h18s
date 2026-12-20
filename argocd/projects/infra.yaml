@@ -11,6 +11,7 @@ spec:
     - oci://ghcr.io/actions/actions-runner-controller-charts/*
     - oci://quay.io/jetstack/charts/cert-manager
     - oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+    - prometheus-community.github.io/helm-charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: "*"
