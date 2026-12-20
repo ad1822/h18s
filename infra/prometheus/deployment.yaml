@@ -20,7 +20,7 @@ spec:
       labels:
         app: prometheus
     spec:
-      ServiceAccount: prometheus-discovery
+      serviceAccountName: prometheus-discovery
       securityContext:
         runAsUser: 65534
         runAsNonRoot: true
