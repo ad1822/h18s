@@ -27,6 +27,12 @@ spec:
       {{- include "annotation.default-container" . | nindent 6 }}
       labels:
         app: {{ .Release.Name }}
+      {{- if eq .Release.Name "jellyfin" }}
+      annotations:
+          prometheus.io/scrape: "true"
+          prometheus.io/port: "8096"
+          prometheus.io/path: "/metrics"
+      {{- end }}
     spec:
       {{- if .Values.hostNetwork }}
       hostNetwork : {{ .Values.hostNetwork }}
