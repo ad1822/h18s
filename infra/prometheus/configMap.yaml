@@ -7,12 +7,14 @@ metadata:
 data:
   prometheus.yml: |
     global:
-      scrape_interval: 15s
-      evaluation_interval: 15s
-      external_labels:
+      scrape_interval: 15s # get data from /metrics every 15s
+      scrape_timeout: 10s # how much time prometheus should wait before next interval
+      evaluation_interval: 15s # for rule
+      external_labels: # attached to everything that leaving this prometheus (only for alerting, thanos, remote write)
         cluster: h18s
+
     scrape_configs:
-      - job_name: prometheus
+      - job_name: prometheus # become job as a lable
         static_configs:
           - targets: ['localhost:9090']
       - job_name: node-exporter
