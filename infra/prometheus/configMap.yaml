@@ -24,7 +24,7 @@ data:
         kubernetes_sd_configs:
           - role: pod
             namespaces: 
-            name: [default]
+              name: [default]
             selectors:
               - role: pod
                 label: "app=jellyfin"
