@@ -14,8 +14,11 @@ scrape_configs:
       - targets: ['node-exporter-prometheus-node-exporter.monitoring.svc:9100']
   - job_name: h18s
     kubernetes_sd_configs:
-      - role: pod
+      - role: pod 
+      # no selector or namespace here, so k8s API will give everything port (not pod, it's a target) in every state
     relabel_configs:
-        - source_labels: [__meta_kubernetes_pod_label_app]
-          action: keep
+        - source_labels: [__meta_kubernetes_pod_label_app] # only keep app like jellyfin label, drop everything else
+          action: keep # other target will drop here. 2nd stage
           regex: jellyfin
+        - source_labels: [__meta_kubernetes_namespace__] # Copy this label to actual name. so, it metrics it will display "namespace" as a label
+          target_label: namespace
