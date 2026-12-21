@@ -30,5 +30,4 @@ data:
                 label: "app=jellyfin"
         relabel_configs:
             - source_labels: [__meta_kubernetes_pod_label_app]
-              action: keep
-              regex: jellyfin
+              target_label: pod
