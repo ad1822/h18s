@@ -20,5 +20,5 @@ scrape_configs:
         - source_labels: [__meta_kubernetes_pod_label_app] # only keep app like jellyfin label, drop everything else
           action: keep # other target will drop here. 2nd stage
           regex: jellyfin
-        - source_labels: [__meta_kubernetes_namespace] # Copy this label to actual name. so, it metrics it will display "namespace" as a label
-          target_label: namespace
+        - source_labels: [__meta_kubernetes_namespace] # Copy this label to actual label. so, it metrics it will display "namespace" as a label
+          target_label: namespace # use this label name in metrics and value will come from source_labels
