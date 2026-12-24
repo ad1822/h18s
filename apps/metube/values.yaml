@@ -1,0 +1,19 @@
+image:
+  name: ghcr.io/alexta69/metube
+  tag: latest
+  imagePullPolicy: IfNotPresent
+env:
+  PUID: 1000
+  PGID: 1000
+  UMASK: 022
+  CHOWN_DIRS: true
+  LOGLEVEL: INFO
+  DEFAULT_THEME: dark
+service:
+  port:
+    name: http
+    containerPort: 8081
+volumes:
+  data: "/home/ad/Music/yt-dlp"
+volumeMounts:
+  data: /downloads

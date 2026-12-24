@@ -25,6 +25,7 @@ resources:
   - questarr.yaml
   - node-exporter.yaml
   - prometheus.yaml
+  - metube.yaml
   # - feishin.yaml
   # - cert-manager.yaml
   # - prometheus-stack.yaml
