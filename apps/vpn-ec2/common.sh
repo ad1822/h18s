@@ -6,7 +6,7 @@ AWS_SECRET_ACCESS_KEY=$(printf %s "$AWS_SECRET_ACCESS_KEY" | tr -d '\r\n')
 export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 
 # The HeadScale instance. The role is only allowed to act on this one.
-INSTANCE_ID="i-0a0ce0a07cce24fb0"
+INSTANCE_ID="i-089e95ab8559be8b8"
 case "$INSTANCE_ID" in i-REPLACE_ME)
   echo "set INSTANCE_ID in common.sh"
   exit 1
