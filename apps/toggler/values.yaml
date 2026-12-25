@@ -19,6 +19,7 @@ rbac:
               "syncthing",
               "bazarr",
               "questarr",
+              "metube"
             ]
           verbs: ["get"]
         - apiGroups: ["apps"]
@@ -35,6 +36,7 @@ rbac:
               "syncthing",
               "bazarr",
               "questarr",
+              "metube"
             ]
           verbs: ["patch"]
         # run these CronJobs on demand (keep in sync with JOBS); creating a Job can't be
@@ -60,7 +62,7 @@ image:
   name: ayushdumasia/h18s-toggler
   tag: 0.4.0
 env:
-  APPS: jellyfin,seerr,syncthing,qbittorrent,radarr,sonarr,prowlarr,flaresolverr,bazarr,questarr,kube-system/sealed-secrets-controller
+  APPS: jellyfin,seerr,syncthing,qbittorrent,radarr,sonarr,prowlarr,flaresolverr,bazarr,questarr,kube-system/sealed-secrets-controller, metube
   JOBS: homepage-bg,backup,ec2-start,ec2-stop,laptop-poweroff
   NAMESPACE: default
 service:
