@@ -12,6 +12,7 @@ spec:
     - oci://quay.io/jetstack/charts/cert-manager
     - oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
     - https://prometheus-community.github.io/helm-charts
+    - https://sablierapp.github.io/helm-charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: "*"

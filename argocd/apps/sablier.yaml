@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sablier 
+  namespace: argocd
+spec:
+  project: infra
+  source:
+    repoURL: https://sablierapp.github.io/helm-charts
+    chart: sablier
+    targetRevision: 1.9.0
+    helm:
+      releaseName: sablier
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+

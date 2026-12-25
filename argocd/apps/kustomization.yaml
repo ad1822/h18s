@@ -26,6 +26,7 @@ resources:
   - node-exporter.yaml
   - prometheus.yaml
   - metube.yaml
+  - sablier.yaml
   # - feishin.yaml
   # - cert-manager.yaml
   # - prometheus-stack.yaml
