@@ -14,3 +14,4 @@ ingress:
 traefik:
   middleware:
     enabled: true
+    sessionDuration: 2m

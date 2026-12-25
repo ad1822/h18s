@@ -14,5 +14,5 @@ spec:
                 theme: ghost
             names: deployment_{{ .Values.namespace }}_{{ .Release.Name }}_1
             sablierUrl: http://sablier-sablier:10000
-            sessionDuration: 1m
+            sessionDuration: {{ .Values.traefik.middleware.sessionDuration }}
 {{- end }}

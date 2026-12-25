@@ -20,3 +20,4 @@ volumeMounts:
 traefik:
   middleware:
     enabled: true
+    sessionDuration: 30m
