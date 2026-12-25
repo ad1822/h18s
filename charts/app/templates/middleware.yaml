@@ -4,6 +4,8 @@ kind: Middleware
 metadata:
     name: {{ .Release.Name }}-sablier
     namespace: {{ .Values.namespace }}
+    labels:
+      {{- include "app.labels" . | nindent 4 }}
 spec:
     plugin:
         sablier:
