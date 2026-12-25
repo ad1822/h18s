@@ -16,3 +16,6 @@ volumes:
 volumeMounts:
   config: /config
   data: /data
+traefik:
+  middleware:
+    enable: true

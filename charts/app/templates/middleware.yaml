@@ -1,0 +1,19 @@
+{{- if .Values.traefik.middleware.enable }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+    name: {{ .Release.Name }}-sablier
+    namespace: {{ .Values.namespace }}
+spec:
+    plugin:
+        sablier:
+            dynamic:
+                displayName: sablier
+                refreshFrequency: 5s
+                showDetails: "true"
+                theme: hacker-terminal
+            group: default
+            names: deployment_default_bazarr_1
+            sablierUrl: http://sablier-sablier:10000
+            sessionDuration: 1m
+{{- end }}

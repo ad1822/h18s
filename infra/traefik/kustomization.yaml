@@ -4,3 +4,4 @@ resources:
   - dashboard.yaml
   - tls-store.yaml
   - sealed-secret.yaml
+  - helmchartconfig.yaml

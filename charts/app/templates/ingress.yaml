@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Values.namespace }}
   annotations:
     argocd.argoproj.io/sync-options: ServerSideApply=true
+    {{- if .Values.traefik.middleware.enable }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ .Values.namespace }}-{{ .Release.Name }}-sablier@kubernetescrd
+    {{- end }}
   labels:
     {{- include "app.labels" . | nindent 4 }}
 spec:

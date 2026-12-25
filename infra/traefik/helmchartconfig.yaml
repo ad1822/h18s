@@ -1,0 +1,16 @@
+# k3s bundles Traefik as a HelmChart (kube-system/traefik). A HelmChartConfig with the
+# same name layers extra values over it; k3s re-runs the Helm install when it changes,
+# which restarts Traefik briefly.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    experimental:
+      plugins:
+        sablier:
+          moduleName: github.com/sablierapp/sablier
+          # keep in step with the Sablier server (chart sablier 1.9.0 ships 1.16.1)
+          version: v1.16.1

@@ -11,3 +11,6 @@ rbac:
   enabled: false
 ingress:
   enabled: true
+traefik:
+  middleware:
+    enabled: false
