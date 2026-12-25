@@ -11,7 +11,7 @@ spec:
                 displayName: sablier
                 refreshFrequency: 5s
                 showDetails: "true"
-                theme: hacker-terminal
+                theme: ghost
             names: deployment_{{ .Values.namespace }}_{{ .Release.Name }}_1
             sablierUrl: http://sablier-sablier:10000
             sessionDuration: 1m
