@@ -12,8 +12,7 @@ spec:
                 refreshFrequency: 5s
                 showDetails: "true"
                 theme: hacker-terminal
-            group: default
-            names: deployment_default_bazarr_1
+            names: deployment_{{ .Values.namespace }}_{{ .Release.Name }}_1
             sablierUrl: http://sablier-sablier:10000
             sessionDuration: 1m
 {{- end }}
