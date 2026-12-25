@@ -11,6 +11,8 @@ spec:
     experimental:
       plugins:
         sablier:
-          moduleName: github.com/sablierapp/sablier
-          # keep in step with the Sablier server (chart sablier 1.9.0 ships 1.16.1)
-          version: v1.16.1
+          # the plugin lives in its own repo now (the old github.com/sablierapp/sablier
+          # path has no .traefik.yml after v1.10.x)
+          moduleName: github.com/sablierapp/sablier-traefik-plugin
+          # v1.6.0+ needs Traefik >= 3.8; k3s ships 3.7.8, so stay on v1.5.1
+          version: v1.6.0
