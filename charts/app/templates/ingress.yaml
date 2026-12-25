@@ -6,7 +6,7 @@ metadata:
   namespace: {{ .Values.namespace }}
   annotations:
     argocd.argoproj.io/sync-options: ServerSideApply=true
-    {{- if .Values.traefik.middleware.enable }}
+    {{- if .Values.traefik.middleware.enabled }}
     traefik.ingress.kubernetes.io/router.middlewares: {{ .Values.namespace }}-{{ .Release.Name }}-sablier@kubernetescrd
     {{- end }}
   labels:

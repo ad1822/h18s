@@ -1,4 +1,4 @@
-{{- if .Values.traefik.middleware.enable }}
+{{- if .Values.traefik.middleware.enabled }}
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:

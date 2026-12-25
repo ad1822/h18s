@@ -19,4 +19,4 @@ volumeMounts:
   music: /media/music
 traefik:
   middleware:
-    enable: true
+    enabled: true

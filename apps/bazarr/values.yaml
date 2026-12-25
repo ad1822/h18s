@@ -18,4 +18,4 @@ volumeMounts:
   data: /data
 traefik:
   middleware:
-    enable: true
+    enabled: true
