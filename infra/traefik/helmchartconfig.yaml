@@ -15,4 +15,4 @@ spec:
           # path has no .traefik.yml after v1.10.x)
           moduleName: github.com/sablierapp/sablier-traefik-plugin
           # v1.6.0+ needs Traefik >= 3.8; k3s ships 3.7.8, so stay on v1.5.1
-          version: v1.6.0
+          version: v1.5.1
