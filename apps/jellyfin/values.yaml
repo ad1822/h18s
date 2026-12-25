@@ -17,3 +17,6 @@ volumeMounts:
   config: /config
   media: /media
   music: /media/music
+traefik:
+  middleware:
+    enable: true
