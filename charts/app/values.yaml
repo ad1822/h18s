@@ -13,4 +13,4 @@ ingress:
   enabled: true
 traefik:
   middleware:
-    enabled: false
+    enabled: true

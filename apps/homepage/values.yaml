@@ -35,3 +35,6 @@ rbac:
 extraIngress:
   - h18s
   - h18s.lab
+traefik:
+  middleware:
+    enabled: false

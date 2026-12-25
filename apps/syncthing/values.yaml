@@ -38,6 +38,8 @@ volumes:
   dump: "/home/ad/dump"
   kubernetes: "/home/ad/work/side/kubernetes"
   pass: "/home/ad/work/side/pass"
-
+traefik:
+  middleware:
+    enabled: false
 
 
