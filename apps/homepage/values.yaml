@@ -35,6 +35,7 @@ rbac:
 extraIngress:
   - h18s
   - h18s.lab
+  - homepage.pongoo.duckdns.org
 traefik:
   middleware:
     enabled: false
