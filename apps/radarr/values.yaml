@@ -16,3 +16,5 @@ volumes:
 volumeMounts:
   config: /config
   data: /data
+extraIngress:
+  - radarr.pongoo.duckdns.org
