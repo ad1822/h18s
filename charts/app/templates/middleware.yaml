@@ -2,10 +2,10 @@
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-    name: {{ .Release.Name }}-sablier
-    namespace: {{ .Values.namespace }}
-    labels:
-      {{- include "app.labels" . | nindent 4 }}
+  name: {{ .Release.Name }}-sablier
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "app.labels" . | nindent 6 }}
 spec:
     plugin:
         sablier:
