@@ -21,3 +21,5 @@ traefik:
   middleware:
     enabled: true
     sessionDuration: 30m
+extraIngress:
+  - jellyfin.pongoo.duckdns.org
