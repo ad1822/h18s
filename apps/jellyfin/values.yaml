@@ -5,6 +5,14 @@ image:
   name: jellyfin/jellyfin
   tag: latest
   imagePullPolicy: IfNotPresent
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
 service:
   port:
     name: http
