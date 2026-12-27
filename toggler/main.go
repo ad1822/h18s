@@ -7,6 +7,9 @@
 //	APPS         comma-separated Deployment names that may be toggled (required);
 //	             prefix with "<namespace>/" to override NAMESPACE for one entry
 //	JOBS         comma-separated CronJob names that may be run on demand (optional)
+//	VPN_URL      health URL of the VPN EC2 (e.g. https://host/health); enables the
+//	             VPN status row. 200 = running; ec2-start/ec2-stop Jobs = starting/stopping
+//	VPN_START_JOB, VPN_STOP_JOB  CronJob names for those states (default ec2-start, ec2-stop)
 //	NAMESPACE    namespace of those Deployments (default "default")
 //	LISTEN_ADDR  listen address (default ":8080")
 //	KUBE_API     API base URL for local dev, e.g. http://127.0.0.1:8001 (kubectl proxy)
@@ -46,6 +49,7 @@ type server struct {
 	allowed     map[string]bool
 	jobs        []string
 	allowedJobs map[string]bool
+	vpn         *vpnProbe // nil when VPN_URL is unset
 }
 
 func main() {
@@ -75,8 +79,13 @@ func main() {
 		s.allowedJobs[j] = true
 	}
 
+	if u := os.Getenv("VPN_URL"); u != "" {
+		s.vpn = newVPNProbe(u, envOr("VPN_START_JOB", "ec2-start"), envOr("VPN_STOP_JOB", "ec2-stop"))
+	}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", s.handleIndex)
+	mux.HandleFunc("GET /api/vpn", s.handleVPN)
 	mux.HandleFunc("GET /api/apps", s.handleList)
 	mux.HandleFunc("POST /api/apps/{name}/{action}", s.handleToggle)
 	mux.HandleFunc("GET /api/jobs", func(w http.ResponseWriter, _ *http.Request) { writeJSON(w, http.StatusOK, s.jobs) })

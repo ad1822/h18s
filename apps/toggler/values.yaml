@@ -60,11 +60,12 @@ rbac:
           verbs: ["patch"]
 image:
   name: ayushdumasia/h18s-toggler
-  tag: 0.4.0
+  tag: 0.5.0
 env:
   APPS: jellyfin,seerr,syncthing,qbittorrent,radarr,sonarr,prowlarr,flaresolverr,bazarr,questarr,kube-system/sealed-secrets-controller, metube
   JOBS: homepage-bg,backup,ec2-start,ec2-stop,laptop-poweroff
   NAMESPACE: default
+  VPN_URL: https://h18s.duckdns.org/health
 service:
   port:
     name: http

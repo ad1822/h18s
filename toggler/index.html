@@ -65,6 +65,7 @@
 </head>
 <body>
 <ul id="apps"></ul>
+<ul id="vpn" hidden></ul>
 <div id="jobs"></div>
 <div id="error" role="alert"></div>
 <script>
@@ -131,7 +132,44 @@
     }
   }
 
+  // Status-only row for the VPN EC2 (no switch; the start/stop buttons below control it).
+  const vpnList = document.getElementById("vpn");
+  let vpnRow;
+
+  function renderVPN(vpn) {
+    if (!vpnRow) {
+      const li = document.createElement("li");
+      const icon = document.createElement("span");
+      icon.className = "icon";
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = "V";
+      icon.classList.add("fallback");
+      icon.append(letter);
+      const label = document.createElement("span");
+      label.className = "name";
+      label.textContent = "VPN EC2";
+      const state = document.createElement("span");
+      state.className = "state";
+      li.append(icon, label, state);
+      vpnList.append(li);
+      vpnRow = { li, state };
+    }
+    vpnRow.li.className = vpn.state;
+    vpnRow.li.title = vpn.error || "";
+    vpnRow.state.textContent = vpn.state;
+    vpnList.hidden = false;
+  }
+
+  async function refreshVPN() {
+    try {
+      const res = await fetch("api/vpn");
+      if (res.ok) renderVPN(await res.json());
+    } catch {}
+  }
+
   async function refresh() {
+    refreshVPN();
     try {
       const res = await fetch("api/apps");
       if (!res.ok) throw new Error(`status ${res.status}`);
