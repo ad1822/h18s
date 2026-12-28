@@ -10,3 +10,7 @@ volumes:
   config: "/home/ad/homelab/config/seerr"
 volumeMounts:
   config: /app/config
+labels:
+  sablier.enable: "true"
+annotations:
+  sablier.group: "download"
