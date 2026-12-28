@@ -5,6 +5,13 @@ metadata:
   namespace: {{ .Values.namespace }}
   labels:
     {{- include "app.labels" . | nindent 4 }}
+    {{- with omit .Values.labels "type" }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  annotations:
+    {{- with .Values.annotations }}
+      {{- toYaml . | nindent 4 }}
+    {{- end  }}
 spec:
   revisionHistoryLimit: 1
   {{- if .Values.replicas }}

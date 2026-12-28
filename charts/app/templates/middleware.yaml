@@ -14,7 +14,11 @@ spec:
                 refreshFrequency: 2s
                 showDetails: "false"
                 theme: ghost
-            names: deployment_{{ .Values.namespace }}_{{ .Release.Name }}_1
+            {{- with index (.Values.annotations | default dict) "sablier.group" }}
+            group: {{ . }}
+            {{- else }}
+            names: deployment_{{ $.Values.namespace }}_{{ $.Release.Name }}_1
+            {{- end }}
             sablierUrl: http://sablier-sablier:10000
             sessionDuration: {{ .Values.traefik.middleware.sessionDuration }}
 {{- end }}

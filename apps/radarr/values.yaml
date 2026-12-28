@@ -2,6 +2,10 @@ image:
   name: lscr.io/linuxserver/radarr
   tag: latest
   imagePullPolicy: IfNotPresent
+labels:
+  sablier.enable: "true"
+annotations:
+  sablier.group: "download"
 env:
   PUID: 1000
   PGID: 1000

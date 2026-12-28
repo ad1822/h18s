@@ -6,6 +6,10 @@ env:
   puid: 1000
   pgid: 1000
   timezone: Asia/Kolkata
+labels:
+  sablier.enable: "true"
+annotations:
+  sablier.group: "download"
 service:
   port:
     name: http
