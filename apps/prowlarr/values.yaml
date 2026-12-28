@@ -18,6 +18,3 @@ volumes:
   config: "/home/ad/homelab/config/prowlarr"
 volumeMounts:
   config: /config
-traefik:
-  middleware:
-    enabled: false
