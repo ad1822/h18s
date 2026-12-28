@@ -16,3 +16,5 @@ volumes:
 volumeMounts:
   config: /config
   data: /data
+labels:
+  sablier.ready-after: "5s"

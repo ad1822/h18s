@@ -19,3 +19,5 @@ volumeMounts:
 traefik:
   middleware:
     enabled: true
+labels:
+  sablier.ready-after: "5s"

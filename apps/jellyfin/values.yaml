@@ -1,6 +1,7 @@
 labels:
   tier: user-facing
   type: media
+  sablier.ready-after: "5s"
 image:
   name: jellyfin/jellyfin
   tag: latest

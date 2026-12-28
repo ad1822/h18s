@@ -10,3 +10,5 @@ volumes:
   config: "/home/ad/homelab/config/questarr"
 volumeMounts:
   config: /app/data
+labels:
+  sablier.ready-after: "5s"

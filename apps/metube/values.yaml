@@ -17,3 +17,5 @@ volumes:
   data: "/home/ad/Music/yt-dlp"
 volumeMounts:
   data: /downloads
+labels:
+  sablier.ready-after: "5s"

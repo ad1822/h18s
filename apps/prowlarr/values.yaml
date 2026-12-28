@@ -7,6 +7,7 @@ env:
   pgid: 1000
   timezone: Asia/Kolkata
 labels:
+  sablier.ready-after: "5s"
   sablier.enable: "true"
 annotations:
   sablier.group: "download"

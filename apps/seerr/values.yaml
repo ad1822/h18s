@@ -11,6 +11,7 @@ volumes:
 volumeMounts:
   config: /app/config
 labels:
+  sablier.ready-after: "5s"
   sablier.enable: "true"
 annotations:
   sablier.group: "download"

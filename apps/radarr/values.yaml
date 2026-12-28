@@ -3,6 +3,7 @@ image:
   tag: latest
   imagePullPolicy: IfNotPresent
 labels:
+  sablier.ready-after: "5s"
   sablier.enable: "true"
 annotations:
   sablier.group: "download"
