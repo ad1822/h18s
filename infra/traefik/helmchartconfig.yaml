@@ -5,8 +5,16 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
-    experimental:
-      plugins:
-        sablier:
-          moduleName: github.com/sablierapp/sablier-traefik-plugin
-          version: v1.5.1
+    additionalArguments:
+      - "--experimental.localPlugins.sablier.moduleName=github.com/sablierapp/sablier-traefik-plugin"
+      - "--providers.kubernetesingress.allowemptyservices=true"
+    deployment:
+      additionalVolumes:
+        - name: plugins-local
+          hostPath:
+            path: /opt/traefik-plugins
+            type: Directory
+    additionalVolumeMounts:
+      - name: plugins-local
+        mountPath: /plugins-local
+        readOnly: true
