@@ -31,6 +31,7 @@ volumeMounts:
   dump: "/home/ad/dump"
   kubernetes: "/home/ad/work/side/kubernetes"
   pass: "/home/ad/work/side/pass"
+  officeVault: "/home/ad/OfficeVault"
 volumes:
   config: "/home/ad/.local/state/syncthing"
   music: "/home/ad/Music"
@@ -38,6 +39,7 @@ volumes:
   dump: "/home/ad/dump"
   kubernetes: "/home/ad/work/side/kubernetes"
   pass: "/home/ad/work/side/pass"
+  officeVault: "/home/ad/OfficeVault"
 traefik:
   middleware:
     enabled: false
